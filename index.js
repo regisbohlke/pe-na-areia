@@ -14,7 +14,7 @@ dotenv.config();
 const app = express();
 
 // Define a porta do servidor
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Configura o EJS como mecanismo de visualização
 app.set('view engine', 'ejs');
@@ -36,18 +36,18 @@ app.use('/admin/dashboard', dashboardRoutes);
 
 app.use('/admin/produtos', produtoRoutes);
 
-// Rota inicial para teste
+// Redireciona para o dashboard
 app.get('/', (req, res) => {
-    res.send('Pé na Areia - Sistema de Pedidos');
+    res.redirect('/admin/dashboard');
 });
 
 // Inicia o servidor após conectar ao banco
 const iniciarServidor = async () => {
     await conectarBanco();
 
-    app.listen(PORT, () => {
-        console.log(`Servidor rodando em http://localhost:${PORT}`);
-    });
+   app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Servidor rodando na porta ${PORT}`);
+});
 };
 
 iniciarServidor();
